@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brain Buzz Arcade - 3-in-1 C++ Gaming Suite</title>
     
-    <!-- Premium Google Fonts: Orbitron (Arcade Titles) & Plus Jakarta Sans (Clean Body) -->
-    <link href="[suspicious link removed]" rel="stylesheet">
+    <title>Sami Ullah - Frontend Developer & Brain Buzz Arcade</title>
+    <meta name="description" content="Sami Ullah - BSCS Student at University of Wah. Developer behind Brain Buzz Arcade C++ Games Suite.">
+
+    <!-- Google Fonts: Orbitron (Arcade Titles) & Plus Jakarta Sans (Clean Text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -20,258 +22,410 @@
             background-color: #0b0f17;
             color: #e2e8f0;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            padding: 30px 16px;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 40px 20px;
+            justify-content: center;
         }
 
-        .arcade-container {
-            max-width: 950px;
+        .portfolio-card {
+            max-width: 900px;
             width: 100%;
             background: #131b2e;
             border: 1px solid #1e293b;
             border-radius: 28px;
-            padding: 45px 35px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            padding: 40px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
             position: relative;
             overflow: hidden;
         }
 
-        /* Top Neon Border Line */
-        .arcade-container::before {
+        /* Top Glowing Gradient Bar */
+        .portfolio-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, #38bdf8, #c084fc, #4ade80);
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #22c55e);
         }
 
-        /* Header Section */
-        .arcade-header {
+        /* Profile Header Section */
+        .header-flex {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .name-title h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .name-title p {
+            color: #38bdf8;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .bio-text {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+
+        .bio-text strong {
+            color: #f1f5f9;
+        }
+
+        /* Section Titles */
+        .section-header {
+            margin-top: 36px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #f8fafc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Skills Badges */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .skill-badge {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        /* Brain Buzz Arcade Section Styles */
+        .arcade-banner {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 24px;
             text-align: center;
-            margin-bottom: 40px;
         }
 
-        .arcade-title {
+        .arcade-banner h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.5rem;
+            font-size: 1.6rem;
             font-weight: 900;
             color: #38bdf8;
-            letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
-            margin-bottom: 10px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            margin-bottom: 6px;
         }
 
-        .arcade-subtitle {
+        .arcade-banner p {
+            font-size: 0.92rem;
             color: #94a3b8;
-            font-size: 1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
         }
 
-        /* 3-Games Grid Layout */
+        /* 3 Games Cards Grid */
         .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-            margin-bottom: 35px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
         }
 
         .game-card {
             background: #1a233a;
-            border-radius: 20px;
-            padding: 28px 22px;
+            border-radius: 18px;
+            padding: 24px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: all 0.3s ease;
-            position: relative;
         }
 
-        /* Specific Glowing Borders for 3 Games */
         .quiz-card {
             border: 2px solid #38bdf8;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
         }
 
         .guessing-card {
             border: 2px solid #a855f7;
-            box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
         }
 
         .rps-card {
             border: 2px solid #22c55e;
-            box-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
         }
 
-        /* Card Hover Animations */
         .game-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
         }
 
-        .quiz-card:hover {
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
-        }
-
-        .guessing-card:hover {
-            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.45);
-        }
-
-        .rps-card:hover {
-            box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
-        }
+        .quiz-card:hover { box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45); }
+        .guessing-card:hover { box-shadow: 0 10px 25px rgba(168, 85, 247, 0.45); }
+        .rps-card:hover { box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45); }
 
         .game-icon {
-            font-size: 48px;
-            margin-bottom: 15px;
+            font-size: 42px;
+            margin-bottom: 12px;
         }
 
-        .game-name {
+        .game-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: #ffffff;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
 
         .game-desc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #94a3b8;
             line-height: 1.5;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
-        .badge-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: auto;
-        }
-
-        .tech-badge {
+        .tech-pill {
+            display: inline-block;
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 20px;
             background: #0f172a;
-            border: 1px solid #1e293b;
+            padding: 5px 12px;
+            border-radius: 20px;
         }
 
-        .quiz-card .tech-badge { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
-        .guessing-card .tech-badge { color: #c084fc; border-color: rgba(168, 85, 247, 0.4); }
-        .rps-card .tech-badge { color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
+        .quiz-card .tech-pill { color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+        .guessing-card .tech-pill { color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+        .rps-card .tech-pill { color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
 
-        .play-btn {
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 0.82rem;
-            text-decoration: none;
-            color: white;
-            transition: opacity 0.2s;
-        }
-
-        .quiz-btn { background: #0284c7; }
-        .guessing-btn { background: #9333ea; }
-        .rps-btn { background: #16a34a; }
-
-        .play-btn:hover { opacity: 0.85; }
-
-        /* Team Footer */
-        .team-footer {
+        /* Team Credits */
+        .team-credits {
             background: #0b0f17;
             border: 1px dashed #334155;
             border-radius: 14px;
-            padding: 16px 20px;
+            padding: 14px 20px;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #94a3b8;
+            margin-bottom: 30px;
         }
 
-        .team-footer strong {
+        .team-credits strong {
             color: #38bdf8;
-            font-weight: 700;
         }
 
-        @media (max-width: 650px) {
-            .arcade-title { font-size: 1.8rem; }
-            .arcade-container { padding: 30px 20px; }
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn-linkedin {
+            background: #0a66c2;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(10, 102, 194, 0.4);
+        }
+
+        .btn-linkedin:hover {
+            background: #004182;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #38bdf8;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .action-buttons { justify-content: center; }
+            .btn { width: 100%; justify-content: center; }
+            .games-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="arcade-container">
+    <div class="portfolio-card">
         
-        <!-- Header -->
-        <div class="arcade-header">
-            <h1 class="arcade-title">🎮 BRAIN BUZZ ARCADE</h1>
-            <p class="arcade-subtitle">
-                A 3-in-1 C++ Gaming Suite featuring Object-Oriented Programming (OOP) & File Handling built by University of Wah BSCS Team.
-            </p>
+        <!-- Profile Header with Picture -->
+        <div class="header-flex">
+            <img src="profile.jpg" alt="Sami Ullah" class="profile-img">
+            <div class="name-title">
+                <h1>Sami Ullah</h1>
+                <p>Frontend & C++ Software Developer</p>
+                <div class="location-tag">📍 Wah Cantt, Pakistan • BSCS @ University of Wah</div>
+            </div>
+        </div>
+
+        <!-- Bio Text -->
+        <p class="bio-text">
+            I'm <strong>Sami Ullah</strong>, a passionate Frontend & Software Developer studying BSCS at the University of Wah. I specialize in crafting smooth web interfaces and building logic-driven C++ applications, including our 3-in-1 gaming suite <strong>Brain Buzz Arcade</strong>.
+        </p>
+
+        <!-- Skills Section -->
+        <div class="section-header">
+            <div class="section-title">🛠️ Technical Skills</div>
+        </div>
+        <div class="skills-grid">
+            <span class="skill-badge">C++ (OOP & DSA)</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">HTML5 & CSS3</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">File Handling</span>
+            <span class="skill-badge">Git & GitHub</span>
+        </div>
+
+        <!-- Brain Buzz Arcade Section -->
+        <div class="section-header">
+            <div class="section-title">🎮 Brain Buzz Arcade Project</div>
+        </div>
+
+        <div class="arcade-banner">
+            <h2>BRAIN BUZZ ARCADE</h2>
+            <p>A 3-in-1 C++ Gaming Suite developed with Object-Oriented Programming (OOP) & File Handling by our BSCS Team.</p>
         </div>
 
         <!-- 3 Games Grid -->
         <div class="games-grid">
             
-            <!-- Game 1: Math Quiz Master -->
+            <!-- Game 1 -->
             <div class="game-card quiz-card">
                 <div>
                     <div class="game-icon">🧠</div>
-                    <h2 class="game-name">Math Quiz Master</h2>
-                    <p class="game-desc">
-                        Interactive arithmetic speed challenge with 3 difficulty levels and combo streak scoring.
-                    </p>
+                    <div class="game-title">Math Quiz Master</div>
+                    <p class="game-desc">Arithmetic speed challenge with 3 difficulty levels and combo streak multipliers.</p>
                 </div>
-                <div class="badge-container">
-                    <span class="tech-badge">C++ Logic</span>
-                    <a href="#" class="play-btn quiz-btn">Play Game</a>
+                <div>
+                    <span class="tech-pill">C++ Logic</span>
                 </div>
             </div>
 
-            <!-- Game 2: Number Guessing -->
+            <!-- Game 2 -->
             <div class="game-card guessing-card">
                 <div>
                     <div class="game-icon">🎯</div>
-                    <h2 class="game-name">Number Guessing</h2>
-                    <p class="game-desc">
-                        Smart high/low feedback logic with persistent local high score file saving.
-                    </p>
+                    <div class="game-title">Number Guessing</div>
+                    <p class="game-desc">Smart high/low hints with persistent local high score file saving.</p>
                 </div>
-                <div class="badge-container">
-                    <span class="tech-badge">File Handling</span>
-                    <a href="#" class="play-btn guessing-btn">Play Game</a>
+                <div>
+                    <span class="tech-pill">File Handling</span>
                 </div>
             </div>
 
-            <!-- Game 3: Rock Paper Scissors -->
+            <!-- Game 3 -->
             <div class="game-card rps-card">
                 <div>
                     <div class="game-icon">✂️</div>
-                    <h2 class="game-name">RPS Arcade</h2>
-                    <p class="game-desc">
-                        Classic arcade battle featuring Player vs Computer AI selection logic and round tracker.
-                    </p>
+                    <div class="game-title">RPS Arcade</div>
+                    <p class="game-desc">Classic arcade battle featuring Player vs Computer AI logic.</p>
                 </div>
-                <div class="badge-container">
-                    <span class="tech-badge">AI Engine</span>
-                    <a href="#" class="play-btn rps-btn">Play Game</a>
+                <div>
+                    <span class="tech-pill">AI Engine</span>
                 </div>
             </div>
 
         </div>
 
-        <!-- Team Credits Footer -->
-        <div class="team-footer">
-            👥 Created by <strong>Sami Ullah & 3-Member BSCS Team</strong> @ University of Wah
+        <!-- Team Credits -->
+        <div class="team-credits">
+            👥 Developed by <strong>Sami Ullah & 3-Member BSCS Team</strong> @ University of Wah
         </div>
+
+        <!-- Social Action Buttons -->
+        <div class="action-buttons">
+            <a href="https://github.com/samiullah-cs" class="btn btn-primary" target="_blank">💻 GitHub Profile</a>
+            <a href="[suspicious link removed]" class="btn btn-linkedin" target="_blank">🔗 LinkedIn</a>
+            <a href="mailto:itzskbrand86@gmail.com" class="btn btn-secondary">✉️ Contact Me</a>
+        </div>
+
+        <footer>
+            © 2026 Sami Ullah • Brain Buzz Arcade • Hosted on GitHub Pages
+        </footer>
 
     </div>
 
