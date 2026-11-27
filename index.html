@@ -4,46 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sami Ullah | Developer Portfolio</title>
+    
+    <!-- Title & Google Meta Tags -->
+    <title>Sami Ullah - Crafting Seamless Web & Software Experiences</title>
+    <meta name="title" content="Sami Ullah - Crafting Seamless Web & Software Experiences">
+    <meta name="description" content="I'm Sami Ullah, a passionate Frontend & Software Developer from Wah Cantt, Pakistan, currently pursuing BSCS at University of Wah.">
+    <meta name="author" content="Sami Ullah">
+
+    <!-- Open Graph / Social Media Sharing Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://samiullah-cs.github.io/">
+    <meta property="og:title" content="Sami Ullah - Crafting Seamless Web & Software Experiences">
+    <meta property="og:description" content="I'm Sami Ullah, a passionate Frontend & Software Developer from Wah Cantt, Pakistan.">
+    <meta property="og:image" content="profile.jpg">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0d1117; color: #c9d1d9; line-height: 1.6; padding: 20px; }
-        .container { max-width: 800px; margin: 40px auto; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        h1 { color: #58a6ff; font-size: 2.2rem; margin-bottom: 8px; }
-        h2 { color: #8b949e; font-size: 1.2rem; font-weight: 400; margin-bottom: 24px; }
-        p { margin-bottom: 20px; font-size: 1.05rem; color: #8b949e; }
-        .skills-header { color: #f0883e; margin-top: 25px; margin-bottom: 12px; font-size: 1.3rem; }
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-        .skill-tag { background: #21262d; border: 1px solid #30363d; color: #58a6ff; padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
-        .btn-container { display: flex; gap: 15px; margin-top: 20px; }
-        .btn { display: inline-block; background: #238636; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.3s; }
-        .btn:hover { background: #2ea043; }
-        .btn-outline { background: transparent; border: 1px solid #30363d; color: #58a6ff; }
-        .btn-outline:hover { background: #21262d; }
-        footer { text-align: center; margin-top: 30px; font-size: 0.85rem; color: #484f58; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #0b0f17; color: #e2e8f0; line-height: 1.7; padding: 24px 16px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        .portfolio-card { max-width: 750px; width: 100%; background: #131b2e; border: 1px solid #1e293b; border-radius: 20px; padding: 40px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
+        .portfolio-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc); }
+
+        .header-flex { display: flex; align-items: center; gap: 24px; margin-bottom: 28px; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+
+        .name-title h1 { font-size: 2rem; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 4px; }
+        .name-title p { color: #38bdf8; font-weight: 600; font-size: 1rem; }
+        .location-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #94a3b8; margin-top: 6px; }
+
+        .bio-text { color: #94a3b8; font-size: 1.05rem; margin-bottom: 28px; }
+        .bio-text strong { color: #f1f5f9; }
+
+        .section-title { font-size: 1.1rem; font-weight: 700; color: #f8fafc; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .skill-badge { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 8px 16px; border-radius: 30px; font-size: 0.88rem; font-weight: 600; transition: all 0.2s ease; }
+        .skill-badge:hover { border-color: #38bdf8; color: #38bdf8; transform: translateY(-2px); }
+
+        .action-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+        .btn { padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6); }
+        .btn-secondary { background: #1e293b; border: 1px solid #334155; color: #38bdf8; }
+        .btn-secondary:hover { background: #334155; color: #ffffff; }
+
+        footer { text-align: center; border-top: 1px solid #1e293b; padding-top: 20px; font-size: 0.85rem; color: #64748b; }
+
+        @media (max-width: 600px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .location-tag { justify-content: center; }
+            .action-buttons { justify-content: center; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>👋 Hi, I'm Sami Ullah</h1>
-        <h2>Frontend & Software Developer | BSCS Student @ University of Wah</h2>
-
-        <p>I build clean, responsive web applications and write efficient code in C++, JavaScript, and Python. Passionate about software development, open-source contribution, and practical problem-solving.</p>
-
-        <div class="skills-header">🛠️ Technical Skills</div>
-        <div class="skills">
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">HTML5 / CSS3</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Git & GitHub</span>
-            <span class="skill-tag">Web Development</span>
+    <div class="portfolio-card">
+        <div class="header-flex">
+            <img src="profile.jpg" alt="Sami Ullah" class="profile-img">
+            <div class="name-title">
+                <h1>Sami Ullah</h1>
+                <p>Frontend & Software Developer</p>
+                <div class="location-tag">📍 Wah Cantt, Pakistan • BSCS @ University of Wah</div>
+            </div>
         </div>
 
-        <div class="btn-container">
-            <a href="https://github.com/samiullah-cs" class="btn" target="_blank">View GitHub Profile</a>
-            <a href="mailto:itzskbrand86@gmail.com" class="btn btn-outline">Contact Me</a>
+        <p class="bio-text">
+            I'm <strong>Sami Ullah</strong>, a passionate Frontend & Software Developer from Wah Cantt, Pakistan. I specialize in building smooth, responsive web applications and solving real-world software engineering challenges using <strong>C++, JavaScript, and Python</strong>.
+        </p>
+
+        <div class="section-title">Technical Expertise</div>
+        <div class="skills-grid">
+            <span class="skill-badge">C++</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">HTML5 & CSS3</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">Git & GitHub</span>
+            <span class="skill-badge">Web Development</span>
+            <span class="skill-badge">UI/UX Layouts</span>
+        </div>
+
+        <div class="action-buttons">
+            <a href="https://github.com/samiullah-cs" class="btn btn-primary" target="_blank">💻 GitHub Profile</a>
+            <a href="mailto:itzskbrand86@gmail.com" class="btn btn-secondary">✉️ Contact Me</a>
         </div>
 
         <footer>
