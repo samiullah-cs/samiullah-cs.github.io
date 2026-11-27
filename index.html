@@ -1,21 +1,21 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Title & Google Meta Tags -->
-    <title>Sami Ullah - Crafting Seamless Web & Software Experiences</title>
-    <meta name="title" content="Sami Ullah - Crafting Seamless Web & Software Experiences">
-    <meta name="description" content="I'm Sami Ullah, a passionate Frontend & Software Developer from Wah Cantt, Pakistan, currently pursuing BSCS at University of Wah.">
+    <!-- Title & SEO Meta Tags -->
+    <title>Sami Ullah - Frontend Developer & C++ Creator</title>
+    <meta name="title" content="Sami Ullah - Frontend & C++ Developer">
+    <meta name="description" content="Sami Ullah - BSCS Student at University of Wah. Developer behind Brain Buzz Arcade C++ Games Suite and modern web applications.">
     <meta name="author" content="Sami Ullah">
 
-    <!-- Open Graph / Social Media Sharing Preview -->
+    <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://samiullah-cs.github.io/">
-    <meta property="og:title" content="Sami Ullah - Crafting Seamless Web & Software Experiences">
-    <meta property="og:description" content="I'm Sami Ullah, a passionate Frontend & Software Developer from Wah Cantt, Pakistan.">
+    <meta property="og:title" content="Sami Ullah - Brain Buzz Arcade & Developer Portfolio">
+    <meta property="og:description" content="BSCS Student at University of Wah | C++ Developer & Web Creator.">
     <meta property="og:image" content="profile.jpg">
 
     <!-- Google Font -->
@@ -25,7 +25,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background-color: #0b0f17; color: #e2e8f0; line-height: 1.7; padding: 24px 16px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
         
-        .portfolio-card { max-width: 750px; width: 100%; background: #131b2e; border: 1px solid #1e293b; border-radius: 20px; padding: 40px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
+        .portfolio-card { max-width: 850px; width: 100%; background: #131b2e; border: 1px solid #1e293b; border-radius: 24px; padding: 40px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
         .portfolio-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc); }
 
         .header-flex { display: flex; align-items: center; gap: 24px; margin-bottom: 28px; }
@@ -38,10 +38,31 @@
         .bio-text { color: #94a3b8; font-size: 1.05rem; margin-bottom: 28px; }
         .bio-text strong { color: #f1f5f9; }
 
-        .section-title { font-size: 1.1rem; font-weight: 700; color: #f8fafc; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-top: 36px; margin-bottom: 18px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+        .section-title { font-size: 1.2rem; font-weight: 800; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
         .skill-badge { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 8px 16px; border-radius: 30px; font-size: 0.88rem; font-weight: 600; transition: all 0.2s ease; }
         .skill-badge:hover { border-color: #38bdf8; color: #38bdf8; transform: translateY(-2px); }
+
+        /* Brain Buzz Arcade Section Styles */
+        .arcade-banner { background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1)); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 16px; padding: 20px; margin-bottom: 20px; text-align: center; }
+        .arcade-banner h3 { font-size: 1.3rem; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
+        .arcade-banner p { font-size: 0.9rem; color: #94a3b8; }
+
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .game-card { background: #1a233a; border: 1px solid #2e3d5a; border-radius: 16px; padding: 20px; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .game-card:hover { border-color: #38bdf8; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+        .game-icon { font-size: 2.2rem; margin-bottom: 12px; }
+        .game-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+        .game-desc { font-size: 0.88rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
+        
+        .game-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .tech-pill { font-size: 0.75rem; font-weight: 700; background: #0f172a; color: #38bdf8; padding: 4px 10px; border-radius: 20px; border: 1px solid #1e293b; }
+
+        .team-credits { background: #0b0f17; border: 1px dashed #334155; border-radius: 14px; padding: 14px 20px; text-align: center; font-size: 0.88rem; color: #94a3b8; margin-bottom: 32px; }
+        .team-credits strong { color: #38bdf8; }
 
         .action-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
         .btn { padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
@@ -59,36 +80,102 @@
             .location-tag { justify-content: center; }
             .action-buttons { justify-content: center; width: 100%; }
             .btn { width: 100%; justify-content: center; }
+            .games-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <div class="portfolio-card">
+        <!-- Header -->
         <div class="header-flex">
             <img src="profile.jpg" alt="Sami Ullah" class="profile-img">
             <div class="name-title">
                 <h1>Sami Ullah</h1>
-                <p>Frontend & Software Developer</p>
+                <p>Frontend & C++ Software Developer</p>
                 <div class="location-tag">📍 Wah Cantt, Pakistan • BSCS @ University of Wah</div>
             </div>
         </div>
 
+        <!-- Bio -->
         <p class="bio-text">
-            I'm <strong>Sami Ullah</strong>, a passionate Frontend & Software Developer from Wah Cantt, Pakistan. I specialize in building smooth, responsive web applications and solving real-world software engineering challenges using <strong>C++, JavaScript, and Python</strong>.
+            I'm <strong>Sami Ullah</strong>, a passionate Frontend & Software Developer studying BSCS at the University of Wah. I specialize in crafting smooth web interfaces and building logic-driven C++ desktop applications, including our 3-in-1 gaming suite <strong>Brain Buzz Arcade</strong>.
         </p>
 
-        <div class="section-title">Technical Expertise</div>
+        <!-- Technical Expertise -->
+        <div class="section-header">
+            <div class="section-title">🛠️ Technical Expertise</div>
+        </div>
         <div class="skills-grid">
-            <span class="skill-badge">C++</span>
+            <span class="skill-badge">C++ (OOP & DSA)</span>
             <span class="skill-badge">JavaScript</span>
             <span class="skill-badge">HTML5 & CSS3</span>
             <span class="skill-badge">Python</span>
+            <span class="skill-badge">File Handling</span>
             <span class="skill-badge">Git & GitHub</span>
             <span class="skill-badge">Web Development</span>
-            <span class="skill-badge">UI/UX Layouts</span>
         </div>
 
+        <!-- Brain Buzz Arcade Section -->
+        <div class="section-header">
+            <div class="section-title">🎮 Brain Buzz Arcade (C++ Project Suite)</div>
+        </div>
+
+        <div class="arcade-banner">
+            <h3>⚡ Brain Buzz Arcade</h3>
+            <p>A 3-in-1 C++ Gaming Suite developed with Object-Oriented Programming (OOP) & File Handling by our University of Wah BSCS Team.</p>
+        </div>
+
+        <div class="games-grid">
+            <!-- Game 1 -->
+            <div class="game-card">
+                <div>
+                    <div class="game-icon">✂️</div>
+                    <div class="game-title">Rock Paper Scissors</div>
+                    <p class="game-desc">Classic arcade strategy game featuring Player vs AI Computer choice, round trackers, and instant score updates.</p>
+                </div>
+                <div class="game-tech">
+                    <span class="tech-pill">C++</span>
+                    <span class="tech-pill">Randomization</span>
+                    <span class="tech-pill">Game Logic</span>
+                </div>
+            </div>
+
+            <!-- Game 2 -->
+            <div class="game-card">
+                <div>
+                    <div class="game-icon">🧠</div>
+                    <div class="game-title">Math Quiz Master</div>
+                    <p class="game-desc">Interactive arithmetic challenge with 3 difficulty levels, timed score multipliers, and dynamic equation generation.</p>
+                </div>
+                <div class="game-tech">
+                    <span class="tech-pill">C++</span>
+                    <span class="tech-pill">Algorithms</span>
+                    <span class="tech-pill">Math Engine</span>
+                </div>
+            </div>
+
+            <!-- Game 3 -->
+            <div class="game-card">
+                <div>
+                    <div class="game-icon">🎯</div>
+                    <div class="game-title">Number Guessing</div>
+                    <p class="game-desc">Smart number prediction challenge featuring high/low feedback logic and persistent High Scores saved to local files.</p>
+                </div>
+                <div class="game-tech">
+                    <span class="tech-pill">C++</span>
+                    <span class="tech-pill">File Handling</span>
+                    <span class="tech-pill">OOP Classes</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Credits -->
+        <div class="team-credits">
+            👥 Developed by <strong>Sami Ullah & 3-Member BSCS Team</strong> @ University of Wah
+        </div>
+
+        <!-- Action Buttons -->
         <div class="action-buttons">
             <a href="https://github.com/samiullah-cs" class="btn btn-primary" target="_blank">💻 GitHub Profile</a>
             <a href="[suspicious link removed]" class="btn btn-linkedin" target="_blank">🔗 LinkedIn</a>
@@ -96,10 +183,9 @@
         </div>
 
         <footer>
-            © 2026 Sami Ullah • Hosted on GitHub Pages
+            © 2026 Sami Ullah • Brain Buzz Arcade Project • Hosted on GitHub Pages
         </footer>
     </div>
 
 </body>
-<html>
-        
+</html>
